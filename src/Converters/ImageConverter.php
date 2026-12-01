@@ -20,7 +20,8 @@ class ImageConverter implements NodeConverterInterface
             return null;
         }
 
-        if (!in_array(parse_url($src, PHP_URL_SCHEME), ['', 'http', 'https'])) {
+        // Allow the same image protocols as Quill, and relative sources.
+        if (!in_array(parse_url($src, PHP_URL_SCHEME), ['', 'http', 'https', 'data'])) {
             $src = 'about:blank';
         }
 
