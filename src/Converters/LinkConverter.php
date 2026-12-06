@@ -19,7 +19,8 @@ class LinkConverter implements NodeConverterInterface
         if (null !== ($href = $node->attributes->getNamedItem('href'))) {
             $href = $href->textContent;
 
-            if (!in_array(parse_url($href, PHP_URL_SCHEME), ['', 'http', 'https'])) {
+            // Allow the same link protocols as Quill, and relative links.
+            if (!in_array(parse_url($href, PHP_URL_SCHEME), ['', 'http', 'https', 'mailto', 'tel', 'sms'])) {
                 $href = 'about:blank';
             }
 
