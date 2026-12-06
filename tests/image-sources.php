@@ -12,7 +12,9 @@ $cases=[
 	'https image'      => ['https://example.com/a.png', 'https://example.com/a.png'],
 	'relative image'   => ['/a.png', '/a.png'],
 	'data image'       => ['data:image/png;base64,iVBORw0KGgo=', 'data:image/png;base64,iVBORw0KGgo='],
-	'javascript image' => ['javascript:alert(1)', 'about:blank']
+	'mixed-case data image' => ['DaTa:image/png;base64,iVBORw0KGgo=', 'DaTa:image/png;base64,iVBORw0KGgo='],
+	'javascript image' => ['javascript:alert(1)', 'about:blank'],
+	'mixed-case javascript image' => ['JaVaScRiPt:alert(1)', 'about:blank']
 ];
 $converter=new HtmlConverter();
 foreach ($cases as $label => [$src, $expected]) {
